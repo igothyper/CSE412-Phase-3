@@ -1,0 +1,29 @@
+{% extends "console/base.html" %}
+{% load static %}
+{% block title %}Ask{% endblock %}
+{% block heading %}Fab Agent{% endblock %}
+{% block sub %}Ask about bottlenecks, cycle times and idle machines in plain English. The agent writes and runs read-only SQL for you.{% endblock %}
+{% block content %}
+<div class="chat-layout">
+  <section class="chat">
+    <div class="msgs" id="msgs"></div>
+    <form class="composer" id="composer">
+      <textarea id="input" placeholder="e.g. Which machines have been idle the most?" required></textarea>
+      <button class="primary" id="send">Send</button>
+      <button type="button" id="clear" title="Clear conversation">Clear</button>
+    </form>
+  </section>
+  <aside class="card side-panel">
+    <h4>> sample queries</h4>
+    <button class="suggest">Which machines have been idle the most, and what tool types are they?</button>
+    <button class="suggest">Which segment is the bottleneck, by average queue size?</button>
+    <button class="suggest">What's the average cycle time of Lithography vs Diffusion?</button>
+    <button class="suggest">Decode experiment 12-18-6-1541</button>
+    <h4 style="margin-top:14px">> not in dataset</h4>
+    <button class="suggest na">Which machines had unscheduled downtime longer than 120 minutes?</button>
+    <button class="suggest na">Which lots spent more than 30% of cycle time in queue?</button>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">The simulation data has no maintenance events or per-lot tracking, so FabMetric will say so.</p>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'console/chat.js' %}"></script>{% endblock %}

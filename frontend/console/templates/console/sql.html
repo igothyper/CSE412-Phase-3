@@ -1,0 +1,24 @@
+{% extends "console/base.html" %}
+{% load static %}
+{% block title %}SQL console{% endblock %}
+{% block heading %}SQL console{% endblock %}
+{% block sub %}Run your own read-only query. INSERT / UPDATE / DELETE / DDL are blocked.{% endblock %}
+{% block content %}
+<div class="card">
+  <textarea id="q" class="editor" spellcheck="false">SELECT exp_code, num_pa, num_pb, num_tw, num_rows
+FROM experiment
+ORDER BY num_rows DESC</textarea>
+  <div class="row" style="margin-top:10px">
+    <button class="primary" id="run">▶ Run (Ctrl+Enter)</button>
+    <select id="samples"><option value="">Sample queries…</option>
+      <option>SELECT * FROM experiment</option>
+      <option>SELECT * FROM machine</option>
+      <option>SELECT * FROM segment</option>
+    </select>
+    <span class="spacer"></span><span class="muted" id="meta"></span>
+  </div>
+  <div id="err" class="err-box" hidden></div>
+</div>
+<div class="card"><h3>Results</h3><div id="out"><div class="empty">Run a query to see rows.</div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'console/sql.js' %}"></script>{% endblock %}

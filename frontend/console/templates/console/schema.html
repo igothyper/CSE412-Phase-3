@@ -1,0 +1,25 @@
+{% extends "console/base.html" %}
+{% load static %}
+{% block title %}Schema{% endblock %}
+{% block heading %}Database schema{% endblock %}
+{% block sub %}The 11-table PostgreSQL schema from Phase 2: ISA subclasses of component and observation, plus segment, experiment and runs_in.{% endblock %}
+{% block content %}
+<div class="card">
+  <h3>How the tables connect</h3>
+  <div class="erd">
+    <span class="node">segment</span><span class="arrow">←</span>
+    <span class="node">machine / transducer</span><span class="arrow">ISA→</span>
+    <span class="node">component</span><span class="arrow">→</span>
+    <span class="node">runs_in</span><span class="arrow">←</span>
+    <span class="node">experiment</span>
+  </div>
+  <div class="erd">
+    <span class="node">runs_in</span><span class="arrow">→</span>
+    <span class="node">observation (weak)</span><span class="arrow">ISA→</span>
+    <span class="node">machine_obs · coordinator_obs · transducer_obs</span>
+  </div>
+</div>
+<div class="row" style="margin-bottom:10px"><input id="filter" placeholder="Filter tables or columns…" style="width:260px"><span class="spacer"></span><button id="expand">Expand all</button></div>
+<div id="tables"></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'console/schema.js' %}"></script>{% endblock %}
