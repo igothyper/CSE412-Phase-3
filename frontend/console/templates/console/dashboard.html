@@ -1,0 +1,10 @@
+{% extends "console/base.html" %}
+{% load static %}
+{% block title %}Telemetry{% endblock %}
+{% block heading %}Fab Telemetry{% endblock %}
+{% block sub %}The three standing analyses from the project, one click away. Each card shows the SQL behind it.{% endblock %}
+{% block content %}
+<div class="stats" id="stats"></div>
+<div class="grid two" id="cards"></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'console/dashboard.js' %}"></script>{% endblock %}
