@@ -2,9 +2,9 @@
 
 ## Run locally (Django)
 
-    python -m venv .venv && .venv\Scripts\activate
-    pip install -r requirements.txt
-    python manage.py runserver
+Windows: double-click `run.bat`. Mac/Linux: `./run.sh`.
+
+It creates the virtualenv, installs Django, starts the server and opens http://localhost:8000.
 
 Data comes from `console/mock_backend.py`. To use a Python backend module, expose the same functions and set `FABMETRIC_BACKEND=package.module`.
 
