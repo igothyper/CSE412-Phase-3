@@ -14,7 +14,7 @@ function draw() {
       <div class="row" style="margin-top:8px"><button class="sm" data-peek="${esc(t.name)}">Preview rows in SQL console</button></div></div>
     </details>`).join("") || '<div class="empty">No match.</div>';
   document.querySelectorAll("[data-peek]").forEach(b => (b.onclick = () => {
-    sessionStorage.setItem("fabmetric.sql", `SELECT * FROM ${b.dataset.peek} LIMIT 20`); location.href = "/sql/";
+    sessionStorage.setItem("fabmetric.sql", `SELECT * FROM ${b.dataset.peek} LIMIT 20`); location.href = "sql.html";
   }));
 }
 

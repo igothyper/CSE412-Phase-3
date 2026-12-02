@@ -19,7 +19,7 @@ function botHtml(r) {
   if (r.sql) {
     h += `<details><summary>SQL used</summary><div><pre>${esc(r.sql)}</pre>
       <div class="row" style="margin-top:8px"><button class="sm" data-copy>Copy</button>
-      <a class="btn sm" data-open href="/sql/">Open in SQL console</a></div></div></details>`;
+      <a class="btn sm" data-open href="sql.html">Open in SQL console</a></div></div></details>`;
   }
   if (r.tool_calls && r.tool_calls.length) {
     h += `<details><summary>Agent steps (${r.tool_calls.length})</summary><div class="trace">` +

@@ -7,11 +7,10 @@ const md = text => esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.
 const csrfToken = () => (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || "";
 
 async function api(path, { method = "GET", body } = {}) {
-  const response = await fetch(path, {
-    method,
-    headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken() },
-    body: body && JSON.stringify(body),
-  });
+  if (FABMETRIC.mock) return mockApi(path, method, body);
+  const headers = { "Content-Type": "application/json" };
+  if (csrfToken()) headers["X-CSRFToken"] = csrfToken();
+  const response = await fetch(FABMETRIC.apiBase + path, { method, headers, body: body && JSON.stringify(body) });
   const data = await response.json().catch(() => null);
   if (!response.ok) throw new Error(data?.error || `Request failed (${response.status})`);
   return data;
@@ -59,7 +58,7 @@ function renderBars(columns, rows, labelColumn, valueColumn, unit = "") {
 }
 
 api("/api/health").then(health => {
-  const isMock = health.backend.endsWith("mock_backend");
+  const isMock = FABMETRIC.mock || health.backend.endsWith("mock_backend");
   $("#backend-badge").textContent = isMock ? "LINK: MOCK DATA" : "LINK: LIVE";
   $("#backend-badge").className = `badge ${isMock ? "mock" : "live"}`;
 }).catch(() => ($("#backend-badge").textContent = "LINK: DOWN"));

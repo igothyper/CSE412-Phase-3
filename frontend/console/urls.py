@@ -4,10 +4,10 @@ from . import views
 
 urlpatterns = [
     path("", views.chat_page, name="chat"),
-    path("dashboard/", views.dashboard_page, name="dashboard"),
-    path("experiments/", views.experiments_page, name="experiments"),
-    path("schema/", views.schema_page, name="schema"),
-    path("sql/", views.sql_page, name="sql"),
+    path("dashboard.html", views.dashboard_page, name="dashboard"),
+    path("experiments.html", views.experiments_page, name="experiments"),
+    path("schema.html", views.schema_page, name="schema"),
+    path("sql.html", views.sql_page, name="sql"),
     path("api/chat", views.api_chat),
     path("api/schema", views.api_schema),
     path("api/sql", views.api_sql),

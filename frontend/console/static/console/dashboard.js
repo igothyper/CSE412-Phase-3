@@ -21,7 +21,7 @@
         <details style="margin-top:12px"><summary>Data</summary><div>${renderTable(d.columns, d.rows)}</div></details>
         <details style="margin-top:8px"><summary>SQL</summary><div><pre>${esc(d.sql)}</pre>
         <button class="sm" style="margin-top:8px" data-sql="${k}">Open in SQL console</button></div></details>`;
-      el.querySelector("[data-sql]").onclick = () => { sessionStorage.setItem("fabmetric.sql", d.sql); location.href = "/sql/"; };
+      el.querySelector("[data-sql]").onclick = () => { sessionStorage.setItem("fabmetric.sql", d.sql); location.href = "sql.html"; };
     } catch (e) {
       el.innerHTML = `<h3>${k}</h3><div class="err-box">${esc(e.message)}</div>`;
     }
