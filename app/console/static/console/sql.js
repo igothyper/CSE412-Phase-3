@@ -9,7 +9,7 @@ async function run() {
   try {
     const r = await api("/api/sql", { method: "POST", body: { query: q.value } });
     $("#out").innerHTML = renderTable(r.columns, r.rows);
-    $("#meta").textContent = `${r.row_count} rows · ${r.elapsed_ms} ms`;
+    $("#meta").textContent = `${r.row_count} rows${r.truncated ? " (row limit reached, first rows only)" : ""} · ${r.elapsed_ms} ms`;
   } catch (e) {
     errEl.textContent = e.message; errEl.hidden = false;
     $("#meta").textContent = "";
