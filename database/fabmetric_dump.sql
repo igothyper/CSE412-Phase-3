@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict vx0Al9ryNhSYxJnnjaHmObaLzwKEX8a0FVrTydYVaSZpO1OonbCayQfXLgjHHlW
+\restrict 8CJwisfcnInjwfApgfVheXrnKQn5ep8anfbefxxHLNGb4V1iP8W65LFPb3qlsq8
 
--- Dumped from database version 18.6 (Homebrew)
--- Dumped by pg_dump version 18.6 (Homebrew)
+-- Dumped from database version 18.6
+-- Dumped by pg_dump version 18.6
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -50,10 +50,10 @@ CREATE TABLE public.coordinator_obs (
     component_id character varying(50) NOT NULL,
     exp_code character varying(100) NOT NULL,
     "time" numeric(14,4) NOT NULL,
-    queue_sizes integer,
-    dispatch_outs integer,
-    CONSTRAINT coordinator_obs_dispatch_outs_check CHECK ((dispatch_outs >= 0)),
-    CONSTRAINT coordinator_obs_queue_sizes_check CHECK ((queue_sizes >= 0))
+    queue_sizes double precision,
+    dispatch_outs double precision,
+    CONSTRAINT coordinator_obs_dispatch_outs_check CHECK ((dispatch_outs >= (0)::double precision)),
+    CONSTRAINT coordinator_obs_queue_sizes_check CHECK ((queue_sizes >= (0)::double precision))
 );
 
 
@@ -157,8 +157,8 @@ CREATE TABLE public.transducer_obs (
     "time" numeric(14,4) NOT NULL,
     thruput double precision,
     turnaround double precision,
-    ariv integer,
-    CONSTRAINT transducer_obs_ariv_check CHECK ((ariv >= 0)),
+    ariv double precision,
+    CONSTRAINT transducer_obs_ariv_check CHECK ((ariv >= (0)::double precision)),
     CONSTRAINT transducer_obs_thruput_check CHECK ((thruput >= (0)::double precision)),
     CONSTRAINT transducer_obs_turnaround_check CHECK ((turnaround >= (0)::double precision))
 );
@@ -436828,5 +436828,5 @@ ALTER TABLE ONLY public.transducer
 -- PostgreSQL database dump complete
 --
 
-\unrestrict vx0Al9ryNhSYxJnnjaHmObaLzwKEX8a0FVrTydYVaSZpO1OonbCayQfXLgjHHlW
+\unrestrict 8CJwisfcnInjwfApgfVheXrnKQn5ep8anfbefxxHLNGb4V1iP8W65LFPb3qlsq8
 
